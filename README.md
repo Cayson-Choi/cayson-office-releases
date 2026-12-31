@@ -5,7 +5,7 @@ AI는 이미 쓰고 있는 Claude나 ChatGPT 구독으로 움직이고, 문서�
 
 ## 내려받기
 
-- **Windows 10·11**: 준비하고 있습니다.
+- **Windows 10·11**: [최신 버전](https://github.com/Cayson-Choi/cayson-office-releases/releases/latest)에서 `CaysonOffice-Setup-….exe`
 - **Android 8 이상**: [CaysonOffice.apk](https://github.com/Cayson-Choi/cayson-office-releases/releases/download/android/CaysonOffice.apk)
 
 ### Windows에 설치할 때
