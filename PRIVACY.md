@@ -957,15 +957,23 @@ only, until the app closes.
   permission the first time you scan. You can choose to share the resulting
   document separately.
 
-- **File access.** The app accesses only the files and folders you explicitly
-  select through the operating system picker (Android Storage Access Framework
-  or iOS Files document picker), folders you link in the Folders tab (kept as an
-  OS folder grant or security-scoped bookmark), and files you share into the app
-  from other apps. On **Android 11 or later** you may also turn on the
+- **File access.** The app can access files and folders you select through
+  the system picker (Android Storage Access Framework or iOS Files), folders
+  you link in the Folders tab (kept as an OS folder grant or security-scoped
+  bookmark), and files you share into the app.
+
+  On **Android 11 or later**, the app creates `Documents/CaysonOffice` in
+  shared storage at startup and offers it as the default for new files.
+  It uses Android's media index to save and list its own files there without
+  extra permission. You can also find them in your device's Files app.
+  Uninstalling the app leaves these files in place. After reinstalling,
+  use **Open file** to select them again or turn on **All files access**.
+
+  On **Android 11 or later** you may also turn on the
   optional **All files access** permission during setup, in **Settings →
-  How to use → Permissions and access** or in the Folders tab. Only then does the app
-  query the Android media index for file names, locations, sizes, modification
-  dates and identifiers needed to open files. **Documents on this device** starts
+  How to use → Permissions and access** or in the Folders tab. This lets
+  the app query the media index across the device for file names, locations,
+  sizes, modification dates and identifiers needed to open files. **Documents on this device** starts
   with documents and drawings. Image listings are requested when you select
   **Images**. Building the list does not read file contents or image pixels.
   Hidden, private, trashed, pending or unindexed items may be missing. You can
@@ -978,7 +986,7 @@ only, until the app closes.
   DOC, DOT, PPT, PPS, POT, ODS, images, CAD drawings and voice notes can be
   found by name only. You can clear the local cache in
   **Settings → Storage and backups**. Turn the permission off in Android
-  Settings to return to picked files and linked folders.
+  Settings to return to picked and shared files, linked folders and the app's own files.
   Without that permission, and always on iOS, the app does not scan the rest of
   your device storage.
 
