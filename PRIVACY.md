@@ -1077,9 +1077,18 @@ unsaved changes. The app hands the file to the app you choose.
 **What a mobile AI can read.** In the following editors the AI can answer
 questions but cannot edit the document.
 
-- **Word** sends body and table text as displayed. It omits tracked
-  deletions, comments and images. Text marked as hidden from AI on the PC
-  can still be sent from mobile Word.
+- **Word** sends body and table text, including unsaved edits. It omits
+  tracked deletions, comments and images. Before 1.3.1, mobile Word also
+  sent text you had hidden from AI on your PC. It now sends only the label
+  (`{{label}}`) in place of that text, including in part titles and tool
+  results. If the app cannot tell what to hide, it sends no request.
+  For files with hiding marks, it leaves out your selection and does not
+  load or overwrite earlier conversations, which may quote hidden text.
+  Saving can remove the mark from a pasted copy of hidden text or from
+  the result of a Word cross-reference (`REF`) in an edited paragraph.
+  The app blocks AI for that session if it detects this loss. After
+  reopening, only words still marked in the file are hidden. Check the
+  marks on your PC before asking the AI about that file again.
 - **PowerPoint** sends slide text and speaker notes without images. Parts
   hidden on the PC are sent as `{{label}}`. The app sends nothing if a mark
   cannot be resolved or you edited notes with hidden parts in this session.
@@ -1128,7 +1137,8 @@ questions but cannot edit the document.
   kept with the document so you can go on later. The last 100 documents are kept.
   Images you attached and what the AI's tools read are not kept, and nothing is
   kept for a document opened with a password or a distribution document, or for
-  a new document you have not saved yet. The folder is left out of device
+  a new document you have not saved yet. Word conversations for files with
+  hiding marks stay in memory only while the file is open. The folder is left out of device
   backups. A new chat deletes the document's conversation, deleting the file in
   the app deletes it too, and **Settings → Storage and backups** deletes all of them. When
   you go on with a conversation, it is sent to the AI you use, as it is while
