@@ -233,8 +233,8 @@ from AI. The mark is saved in the file, and it is honoured:
 It does **not** reach:
 
 - **The terminal command, its MCP server and the app's own MCP server.**
-  `caysonoffice` commands and MCP tools read PowerPoint, Markdown and HTML files
-  as written, hidden parts included. What an agent does with that text is
+  `caysonoffice` commands and MCP tools read Word, PowerPoint, Markdown and HTML
+  files as written, hidden parts included. What an agent does with that text is
   up to the agent you run.
 - **Agent mode.** The program reads files of the project folder straight from
   disk, so hidden parts of those files are sent as they are; so is anything a
@@ -248,6 +248,14 @@ It does **not** reach:
   `<temp>/caysonoffice-notion-attach/` (cleaned up after 7 days) without editor
   hiding marks. By contrast, built-in **Obsidian Vault** note reads pass
   through the app's file reader and honour Markdown hiding marks.
+- **Word text whose border is gone.** Microsoft Word deletes the mark and its
+  label when it saves a document, but keeps the violet border around the words.
+  The app takes that border as the mark and sends `{{private}}` instead of your
+  label. The words are no longer hidden if the border is removed in Word, or if
+  they already had a border of their own when you hid them: that one is not
+  violet, and nothing else is left after Word has saved the file. Hidden words
+  that you copy in Word and paste into the app arrive without the border too.
+  Hide them again before you use AI.
 - **Three known faults where a mark is lost or not read.** These apply until
   they are fixed:
   - In the PowerPoint editor, if you hide a piece of text that has no
@@ -260,6 +268,12 @@ It does **not** reach:
     read elsewhere in the app, that code is visible and can be sent to an AI
     provider.
   - A saved source file can contain literal Markdown hiding marks. This applies to TXT, TEXT, LOG, INI, CFG, CONF, JSON, XML, SRT, SMI and SMIL. In source view the editor can show the marked text to its own AI panel. The shared attachment and search readers apply Markdown masking when reading these files. Check the source before sending it.
+
+Desktop versions up to 0.16.1 and mobile versions up to 1.3.1 could send hidden
+Word text to an AI provider after Microsoft Word had saved the document, or
+after hidden text had been copied, moved or edited around and then saved. The
+desktop versions also sent hidden text in captions, tables of contents, text
+boxes, formulas, phonetic guides and some document fields.
 
 Three more things can cause network traffic that is not a request made by the
 app's own features:
@@ -1084,11 +1098,10 @@ questions but cannot edit the document.
   results. If the app cannot tell what to hide, it sends no request.
   For files with hiding marks, it leaves out your selection and does not
   load or overwrite earlier conversations, which may quote hidden text.
-  Saving can remove the mark from a pasted copy of hidden text or from
-  the result of a Word cross-reference (`REF`) in an edited paragraph.
-  The app blocks AI for that session if it detects this loss. After
-  reopening, only words still marked in the file are hidden. Check the
-  marks on your PC before asking the AI about that file again.
+  A pasted copy of hidden text and a hidden cross-reference keep their mark
+  when you save. If the app finds a mark missing after saving, it blocks AI
+  until you reopen the file. After Microsoft Word has saved the file, the label reads
+  `{{private}}`; see [How far hiding reaches](#how-far-hiding-reaches).
 - **PowerPoint** sends slide text and speaker notes without images. Parts
   hidden on the PC are sent as `{{label}}`. The app sends nothing if a mark
   cannot be resolved or you edited notes with hidden parts in this session.
